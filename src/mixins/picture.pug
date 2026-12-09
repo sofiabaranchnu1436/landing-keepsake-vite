@@ -1,0 +1,16 @@
+mixin picture(name, alt, cls, width, height)
+  - const dim = { 'default-1': 358, 'default-2': 358, 'default-3': 358, 'default-4': 358, 'default-5': 358, 'default-6': 358, 'default-7': 358, 'default-8': 358, hover: 358, thumb: 150, 'thumb-1': 150, 'thumb-2': 150, 'thumb-3': 150 };
+  - const set = (ext) => `/src/assets/images/${name}-1x.${ext} ${Math.round(dim[name] / 2)}w, /src/assets/images/${name}-2x.${ext} ${dim[name]}w`;
+  - const sizes = '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw';
+  picture
+    source(type='image/avif', srcset=set('avif'), sizes=sizes)
+    source(type='image/webp', srcset=set('webp'), sizes=sizes)
+    img(
+      src=`/src/assets/images/${name}-1x.jpg`,
+      alt=alt,
+      class=cls,
+      width=width,
+      height=height,
+      loading='lazy',
+      decoding='async'
+    )

@@ -1,0 +1,123 @@
+section#works.works.section
+  .container
+    input#filter-all.filter-radio(
+      type='radio',
+      name='portfolio-filter',
+      checked=''
+    )
+    input#filter-branding.filter-radio(type='radio', name='portfolio-filter')
+    input#filter-identity.filter-radio(type='radio', name='portfolio-filter')
+    input#filter-print.filter-radio(type='radio', name='portfolio-filter')
+    input#filter-web.filter-radio(type='radio', name='portfolio-filter')
+    input#filter-motion.filter-radio(type='radio', name='portfolio-filter')
+    .works-head
+      h2.section-title Our awesome works
+      .filter-chips
+        label.chip(for='filter-all') All
+        label.chip(for='filter-branding') Branding
+        label.chip(for='filter-identity') Identity
+        label.chip(for='filter-print') Print
+        label.chip(for='filter-web') Web
+        label.chip(for='filter-motion') Motion
+    .works-grid
+      article.work-card(data-category='branding', tabindex='0')
+        +picture(
+          'default-1',
+          'Mockup tag branding project',
+          'card-img',
+          358,
+          282,
+        )
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Mockup Tag
+          .card-divider
+          span.card-cat Branding
+      article.work-card(data-category='print', tabindex='0')
+        +picture('default-2', 'Piece Paper print project', 'card-img', 358, 282)
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Piece Paper
+          .card-divider
+          span.card-cat Print
+      article.work-card(data-category='identity', tabindex='0')
+        +picture(
+          'default-3',
+          'Vinyl branding identity project',
+          'card-img',
+          358,
+          282,
+        )
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Vinyl Branding
+          .card-divider
+          span.card-cat Identity
+      article.work-card(data-category='print', tabindex='0')
+        +picture('default-4', 'Editorial print project', 'card-img', 358, 282)
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Editorial Print
+          .card-divider
+          span.card-cat Print
+      article.work-card(data-category='web', tabindex='0')
+        +picture('default-5', 'Profile UI web project', 'card-img', 358, 282)
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Profile UI
+          .card-divider
+          span.card-cat Web
+      article.work-card(data-category='branding', tabindex='0')
+        +picture(
+          'default-6',
+          'Brand assets branding project',
+          'card-img',
+          358,
+          282,
+        )
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Brand Assets
+          .card-divider
+          span.card-cat Branding
+      article.work-card(data-category='identity', tabindex='0')
+        +picture('default-7', 'WallSt identity project', 'card-img', 358, 282)
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title WallSt Identity
+          .card-divider
+          span.card-cat Identity
+      article.work-card(data-category='web', tabindex='0')
+        +picture('default-8', 'Studio website project', 'card-img', 358, 282)
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Studio Website
+          .card-divider
+          span.card-cat Web
+      article.work-card(data-category='motion', tabindex='0')
+        +picture('hover', 'Motion reel project', 'card-img', 358, 282)
+        .hover-overlay
+          span.plus-icon(aria-hidden='true')
+            svg(width='16', height='16')
+              use(href='#icon-plus')
+          h3.card-title Motion Reel
+          .card-divider
+          span.card-cat Motion
+    .load-more
+      button.btn.btn-secondary.btn-load-more(type='button') Load more works
