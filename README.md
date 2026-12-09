@@ -31,12 +31,14 @@ src/
 ├── mixins/            # +btn, +icon, +picture, +work-card, +service-icon
 ├── pages/index.pug    # сторінка: extends макета, append/prepend блоків
 └── styles/
-    ├── abstracts/     # змінні, map-и, функція rem(), міксини (mq, ...)
+    ├── utils/     # змінні, map-и, функція rem(), міксини (mq, ...)
     ├── base/          # reset, типографіка, шрифти, helpers
     ├── layout/        # секції сторінки: header, hero, works, footer ...
     ├── components/    # один БЕМ-блок: один файл (btn, nav, work-card ...)
     └── main.scss      # єдина точка входу
 ```
+
+Поза `src/`: `images-src/` містить оригінали зображень, `scripts/optimize-images.js` генерує з них AVIF, WebP і JPEG, а `scripts/size-report.mjs` друкує звіт про розміри.
 
 ### Архітектура Pug
 
@@ -49,7 +51,7 @@ src/
 
 - Лише `@use` і `@forward`, без `@import`. Кожна папка має `_index.scss`, який реекспортує partials.
 - Один БЕМ-блок має один файл. Елементи й модифікатори пишуться через `&__` і `&--`, вкладеність не глибша за 3 рівні.
-- Дизайн-токени оголошені в `abstracts/` як змінні та map-и. Кольори генеруються в CSS custom properties через `@each`.
+- Дизайн-токени оголошені в `utils/` як змінні та map-и. Кольори генеруються в CSS custom properties через `@each`.
 - Медіазапити пишуться через міксин `mq()` за підходом mobile first (лише `min-width`).
 
 ## Інструменти
