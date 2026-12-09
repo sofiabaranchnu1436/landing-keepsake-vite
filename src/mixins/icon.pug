@@ -1,0 +1,12 @@
+mixin icon(name)
+  case name
+    when 'heart'
+      - var size = [16, 14.4];
+    when 'plus'
+      - var size = [16, 16];
+    when 'chevron'
+      - var size = [5, 9];
+    default
+      - var size = [16, 16];
+  svg(width=size[0], height=size[1], aria-hidden='true')
+    use(href=`#icon-${name}`)

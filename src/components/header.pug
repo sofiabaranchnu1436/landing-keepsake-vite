@@ -31,29 +31,22 @@ header.header
         path(d='M3 3l16 16M19 3L3 19')
     nav#main-nav.nav(aria-label='Main')
       ul.nav-list
-        li.nav-item
-          a.nav-link.active(href='#top', aria-current='page') Home
-        li.nav-item
-          a.nav-link(href='#about') About us
-        li.nav-item
-          a.nav-link(href='#works') Our works
-        li.nav-item
-          a.nav-link(href='#journal') Journal
-        li.nav-item
-          a.nav-link(href='#contact') Contact
+        each item in navItems
+          li.nav-item
+            a.nav-link(
+              href=item.href,
+              class={ active: item.active },
+              aria-current=item.active ? 'page' : null
+            )= item.label
       .nav-actions
-        a.btn.btn-primary.nav-mobile-btn(href='#contact') Contact us
+        +btn('Contact us').nav-mobile-btn(href='#contact')
         button.btn-favourites(type='button', aria-label='Favourites')
-          svg(width='16', height='14.4', aria-hidden='true')
-            use(href='#icon-heart')
+          +icon('heart')
           span.btn-fav-text Favourites
       .mobile-nav-info
         p.mobile-nav-info-label Get in touch
         p.mobile-nav-info-text hello@keepsake.agency
         p.mobile-nav-info-text +44 20 7946 0920
       .socials.nav-socials
-        a.social-icon.social-rss(href='#', aria-label='RSS') rss
-        a.social-icon.social-f(href='#', aria-label='Facebook') f
-        a.social-icon.social-tw(href='#', aria-label='Twitter') tw
-        a.social-icon.social-dr(href='#', aria-label='Dribbble') dr
-        a.social-icon.social-p(href='#', aria-label='Pinterest') p
+        each social in socials
+          a.social-icon(class=`social-${social.id}`, href='#', aria-label=social.label)= social.text

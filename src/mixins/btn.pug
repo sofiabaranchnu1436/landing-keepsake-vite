@@ -1,0 +1,9 @@
+mixin btn(label, variant = 'primary')
+  if attributes.href
+    a.btn(class=`btn-${variant}`)&attributes(attributes)
+      block
+      | #{ label }
+  else
+    button.btn(class=`btn-${variant}`)&attributes(attributes)
+      block
+      | #{ label }

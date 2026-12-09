@@ -1,0 +1,9 @@
+mixin work-card(work)
+  article.work-card(data-category=work.category, tabindex='0')
+    +picture(work.image, work.alt, 'card-img', 358, 282)
+    .hover-overlay
+      span.plus-icon(aria-hidden='true')
+        +icon('plus')
+      h3.card-title= work.title
+      .card-divider
+      span.card-cat= work.label
