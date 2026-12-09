@@ -12,7 +12,8 @@
     "lint": "npm run lint:styles && npm run lint:format",
     "lint:styles": "stylelint \"src/**/*.scss\"",
     "lint:format": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "size": "node scripts/size-report.mjs"
   },
   "devDependencies": {
     "@prettier/plugin-pug": "^3.6.0",
