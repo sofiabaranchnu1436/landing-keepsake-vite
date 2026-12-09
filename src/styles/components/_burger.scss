@@ -1,0 +1,29 @@
+@use '../utils' as *;
+
+.burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: var(--color-text-dark);
+
+  &__icon--close {
+    display: none;
+  }
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.menu-toggle:checked ~ .burger {
+  .burger__icon--open {
+    display: none;
+  }
+
+  .burger__icon--close {
+    display: block;
+  }
+}

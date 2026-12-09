@@ -1,0 +1,16 @@
+@use '../utils' as *;
+
+// Hidden checkbox that opens the mobile menu (no JavaScript)
+.menu-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+
+  &:focus-visible ~ .burger {
+    @include focus-ring;
+  }
+}

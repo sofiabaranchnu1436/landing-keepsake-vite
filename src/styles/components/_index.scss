@@ -1,2 +1,19 @@
-@forward 'hero';
-@forward 'portfolio-css-only-filter';
+// Order matters: .btn and .socials come before blocks that override them
+@forward 'btn';
+@forward 'socials';
+@forward 'logo';
+@forward 'menu-toggle';
+@forward 'burger';
+@forward 'favourites-btn';
+@forward 'nav-info';
+@forward 'nav';
+@forward 'chip';
+@forward 'work-card';
+@forward 'service-card';
+@forward 'stat';
+@forward 'testimonial';
+@forward 'slider-dots';
+@forward 'journal-card';
+@forward 'read-more';
+@forward 'newsletter';
+@forward 'to-top';

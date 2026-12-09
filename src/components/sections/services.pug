@@ -1,11 +1,11 @@
 section#about.services.section
   .container
-    h2.section-title What do we do
-    p.section-desc We are a small team of designers and makers who help brands look their best online and offline.
-    .services-grid
+    h2.section__title What do we do
+    p.section__desc We are a small team of designers and makers who help brands look their best online and offline.
+    .services__grid
       each service in services
         article.service-card
-          .service-icon-bg
+          .service-card__icon
             +service-icon(service.icon)
-          h3.service-title= service.title
-          p.service-text= service.text
+          h3.service-card__title= service.title
+          p.service-card__text= service.text

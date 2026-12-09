@@ -1,0 +1,17 @@
+@use '../utils' as *;
+
+.slider-dots {
+  display: flex;
+  gap: 8px;
+
+  &__dot {
+    width: 8px;
+    height: 4px;
+    background-color: var(--color-dot);
+
+    &--active {
+      width: 24px;
+      background-color: var(--color-accent);
+    }
+  }
+}

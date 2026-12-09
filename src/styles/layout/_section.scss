@@ -1,0 +1,30 @@
+@use '../utils' as *;
+
+.section {
+  padding-top: var(--section-padding);
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-oswald);
+    font-weight: 400;
+    font-size: rem(18);
+    line-height: 27px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+
+    &::after {
+      content: '';
+      width: 16px;
+      height: 2px;
+      background-color: var(--color-accent);
+    }
+  }
+
+  &__desc {
+    margin-top: 14px;
+    margin-bottom: 14px;
+  }
+}

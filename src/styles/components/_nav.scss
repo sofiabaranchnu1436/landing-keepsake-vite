@@ -1,0 +1,107 @@
+@use '../utils' as *;
+
+// Mobile dropdown menu, becomes a horizontal menu from md
+.nav {
+  display: none;
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px var(--container-padding) 32px;
+  overflow-y: auto;
+  background-color: var(--color-white);
+
+  .menu-toggle:checked ~ & {
+    display: flex;
+  }
+
+  @include mq(md) {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+  }
+
+  @include mq(lg) {
+    gap: 40px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(md) {
+      flex-direction: row;
+      gap: 24px;
+    }
+
+    @include mq(lg) {
+      gap: 40px;
+    }
+  }
+
+  &__item {
+    border-bottom: 1px solid var(--color-border);
+
+    @include mq(md) {
+      border-bottom: none;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 16px 0;
+    font-family: var(--font-oswald);
+    font-weight: 300;
+    font-size: rem(24);
+    line-height: 1.25;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+
+    &:hover,
+    &--active {
+      color: var(--color-accent);
+    }
+
+    @include mq(md) {
+      padding: 0;
+      font-weight: 400;
+      font-size: rem(13);
+      line-height: 19px;
+      letter-spacing: 1px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include mq(md) {
+      flex-direction: row;
+    }
+  }
+
+  &__mobile-btn {
+    width: 100%;
+
+    @include mq(md) {
+      display: none;
+    }
+  }
+
+  &__socials {
+    justify-content: center;
+
+    @include mq(md) {
+      display: none;
+    }
+  }
+}

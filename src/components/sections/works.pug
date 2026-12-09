@@ -1,19 +1,19 @@
 section#works.works.section
   .container
     each filter, i in filters
-      input.filter-radio(
+      input.works__filter(
         type='radio',
         name='portfolio-filter',
         id=`filter-${filter.id}`,
         checked=i === 0
       )
-    .works-head
-      h2.section-title Our awesome works
-      .filter-chips
+    .works__head
+      h2.section__title Our awesome works
+      .works__chips
         each filter in filters
           label.chip(for=`filter-${filter.id}`)= filter.label
-    .works-grid
+    .works__grid
       each work in works
         +work-card(work)
-    .load-more
-      +btn('Load more works', 'secondary').btn-load-more(type='button')
+    .works__more
+      +btn('Load more works', 'secondary').works__more-btn(type='button')

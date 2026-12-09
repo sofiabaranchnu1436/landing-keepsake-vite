@@ -1,0 +1,79 @@
+@use '../utils' as *;
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 28px 24px;
+  background-color: var(--color-bg-light);
+
+  @include mq(md) {
+    padding: 40px 48px;
+  }
+
+  &__mark {
+    height: 44px;
+    font-family: var(--font-open-sans);
+    font-weight: 700;
+    font-size: rem(64);
+    line-height: 44px;
+    color: var(--color-accent);
+  }
+
+  &__text {
+    font-weight: 300;
+    font-size: rem(16);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+
+    @include mq(md) {
+      font-size: rem(19);
+    }
+
+    @include mq(lg) {
+      font-size: rem(22);
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--color-teal);
+    color: var(--color-white);
+    font-family: var(--font-oswald);
+    font-size: rem(17);
+  }
+
+  &__name {
+    font-family: var(--font-oswald);
+    font-size: rem(14);
+    line-height: 21px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+
+  &__role {
+    margin-top: 2px;
+    font-size: rem(13);
+    line-height: 18px;
+    color: var(--color-muted);
+  }
+}

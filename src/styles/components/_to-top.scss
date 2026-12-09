@@ -1,0 +1,20 @@
+@use '../utils' as *;
+
+.to-top {
+  position: fixed;
+  right: var(--container-padding);
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+
+  &:hover {
+    background-color: var(--color-accent-hover);
+  }
+}

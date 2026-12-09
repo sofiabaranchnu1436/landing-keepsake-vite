@@ -1,15 +1,12 @@
 header.header
-  .container.header-container
+  .container.header__container
     a.logo(href='#top', aria-label='Keepsake - home')
-      span.logo-mark(aria-hidden='true') K
-      span.logo-text(aria-hidden='true') eepsake
-    input#menu-toggle.menu-toggle-input(
-      type='checkbox',
-      aria-controls='main-nav'
-    )
-    label.burger-btn(for='menu-toggle')
+      span.logo__mark(aria-hidden='true') K
+      span.logo__text(aria-hidden='true') eepsake
+    input#menu-toggle.menu-toggle(type='checkbox', aria-controls='main-nav')
+    label.burger(for='menu-toggle')
       span.visually-hidden Menu
-      svg.icon-burger(
+      svg.burger__icon.burger__icon--open(
         width='22',
         height='16',
         viewBox='0 0 22 16',
@@ -19,7 +16,7 @@ header.header
         rect(y='0', width='22', height='2')
         rect(y='7', width='22', height='2')
         rect(y='14', width='22', height='2')
-      svg.icon-close(
+      svg.burger__icon.burger__icon--close(
         width='22',
         height='22',
         viewBox='0 0 22 22',
@@ -30,23 +27,27 @@ header.header
       )
         path(d='M3 3l16 16M19 3L3 19')
     nav#main-nav.nav(aria-label='Main')
-      ul.nav-list
+      ul.nav__list
         each item in navItems
-          li.nav-item
-            a.nav-link(
+          li.nav__item
+            a.nav__link(
               href=item.href,
-              class={ active: item.active },
+              class={ 'nav__link--active': item.active },
               aria-current=item.active ? 'page' : null
             )= item.label
-      .nav-actions
-        +btn('Contact us').nav-mobile-btn(href='#contact')
-        button.btn-favourites(type='button', aria-label='Favourites')
+      .nav__actions
+        +btn('Contact us').nav__mobile-btn(href='#contact')
+        button.favourites-btn(type='button', aria-label='Favourites')
           +icon('heart')
-          span.btn-fav-text Favourites
-      .mobile-nav-info
-        p.mobile-nav-info-label Get in touch
-        p.mobile-nav-info-text hello@keepsake.agency
-        p.mobile-nav-info-text +44 20 7946 0920
-      .socials.nav-socials
+          span.favourites-btn__text Favourites
+      .nav-info
+        p.nav-info__label Get in touch
+        p.nav-info__text hello@keepsake.agency
+        p.nav-info__text +44 20 7946 0920
+      .socials.nav__socials
         each social in socials
-          a.social-icon(class=`social-${social.id}`, href='#', aria-label=social.label)= social.text
+          a.socials__link(
+            class=`socials__link--${social.id}`,
+            href='#',
+            aria-label=social.label
+          )= social.text

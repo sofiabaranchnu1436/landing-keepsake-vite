@@ -1,17 +1,17 @@
 section#journal.journal.section
   .container
-    h2.section-title From the journal
-    p.section-desc Notes on process, case studies and things that inspire us.
-    .journal-grid
+    h2.section__title From the journal
+    p.section__desc Notes on process, case studies and things that inspire us.
+    .journal__grid
       each post in posts
         article.journal-card
-          .journal-thumb
-            +picture(post.image, '', '', 150, 150)
-          .journal-content
-            p.journal-meta= post.meta
-            h3.journal-title= post.title
+          .journal-card__thumb
+            +picture(post.image, '', 'journal-card__img', 150, 150)
+          .journal-card__content
+            p.journal-card__meta= post.meta
+            h3.journal-card__title= post.title
             if post.excerpt
-              p.journal-excerpt= post.excerpt
+              p.journal-card__excerpt= post.excerpt
             a.read-more(href='#')
               | Read more
               +icon('chevron')

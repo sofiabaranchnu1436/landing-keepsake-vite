@@ -1,0 +1,48 @@
+@use '../utils' as *;
+
+.hero {
+  padding: 40px 0;
+  background-color: var(--color-bg-light);
+
+  &__title {
+    margin-bottom: 14px;
+    font-family: var(--font-oswald);
+    font-weight: 300;
+    font-size: rem(26);
+    line-height: 1.25;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+
+  &__desc {
+    margin-bottom: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @include mq(md) {
+    padding: 52px 0;
+
+    &__title {
+      font-size: rem(32);
+    }
+
+    &__actions {
+      flex-direction: row;
+      gap: 12px;
+    }
+  }
+
+  @include mq(lg) {
+    padding: 64px 0;
+
+    &__title {
+      font-size: rem(40);
+    }
+  }
+}

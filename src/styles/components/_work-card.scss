@@ -1,0 +1,71 @@
+@use '../utils' as *;
+
+.work-card {
+  position: relative;
+  aspect-ratio: 1 / 0.72;
+  overflow: hidden;
+  background-color: var(--color-bg-light);
+  cursor: pointer;
+
+  @include mq(md) {
+    aspect-ratio: 1 / 0.79;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--color-overlay);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover &__overlay,
+  &:focus-visible &__overlay,
+  &:focus-within &__overlay {
+    opacity: 1;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-teal);
+    color: var(--color-white);
+  }
+
+  &__title {
+    font-family: var(--font-oswald);
+    font-weight: 400;
+    font-size: rem(17);
+    line-height: 25px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  &__divider {
+    width: 30px;
+    height: 2px;
+    background-color: var(--color-accent);
+  }
+
+  &__category {
+    font-size: rem(13);
+    line-height: 18px;
+    color: var(--color-teal);
+  }
+}
