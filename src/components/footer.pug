@@ -25,38 +25,16 @@ footer#contact.footer
             label.consent-text(for='consent-check') I agree to the privacy policy
         p#newsletter-success.newsletter-success(role='status') Thank you! You are subscribed.
       .footer-links
-        .footer-col
-          h2.footer-heading Studio
-          ul.footer-list
-            li
-              a(href='#about') About us
-            li
-              a(href='#works') Our works
-            li
-              a(href='#journal') Journal
-            li
-              a(href='#top') Careers
-            li
-              a(href='#contact') Contact
-        .footer-col
-          h2.footer-heading Services
-          ul.footer-list
-            li
-              a(href='#about') Web design
-            li
-              a(href='#about') Motion video
-            li
-              a(href='#about') Print design
-            li
-              a(href='#about') Illustration
-            li
-              a(href='#about') Brand strategy
+        each column in footerColumns
+          .footer-col
+            h2.footer-heading= column.title
+            ul.footer-list
+              each link in column.links
+                li
+                  a(href=link.href)= link.label
     .footer-divider
     .footer-bottom
-      p.copyright © 2026 Keepsake. All rights reserved.
+      p.copyright © #{ site.year } Keepsake. All rights reserved.
       .socials
-        a.social-icon.social-rss(href='#', aria-label='RSS') rss
-        a.social-icon.social-f(href='#', aria-label='Facebook') f
-        a.social-icon.social-tw(href='#', aria-label='Twitter') tw
-        a.social-icon.social-dr(href='#', aria-label='Dribbble') dr
-        a.social-icon.social-p(href='#', aria-label='Pinterest') p
+        each social in socials
+          a.social-icon(class=`social-${social.id}`, href='#', aria-label=social.label)= social.text
