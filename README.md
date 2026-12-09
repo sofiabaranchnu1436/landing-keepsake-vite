@@ -8,16 +8,16 @@
 
 Потрібні Node.js LTS (не нижче 20) і npm.
 
-| Команда           | Що робить                                                                     |
-| ----------------- | ----------------------------------------------------------------------------- |
-| `npm install`     | встановлює залежності                                                         |
-| `npm run dev`     | dev-сервер Vite                                                               |
-| `npm run build`   | збірка в `dist/` (HTML з Pug, CSS з SCSS + PostCSS)                           |
-| `npm run preview` | локальний перегляд зібраного сайту                                            |
-| `npm run format`  | Prettier форматує файли                                                       |
-| `npm run lint`    | Stylelint для SCSS і `prettier --check`                                       |
-| `npm run images`  | генерує AVIF, WebP і JPEG у кількох розмірах (sharp), якщо скрипт є в проєкті |
-| `npm run size`    | друкує таблицю розмірів CSS і зображень (після `npm run build`)               |
+| Команда           | Що робить                                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm install`     | встановлює залежності                                                                                |
+| `npm run dev`     | dev-сервер Vite                                                                                      |
+| `npm run build`   | збірка в `dist/` (HTML з Pug, CSS з SCSS + PostCSS)                                                  |
+| `npm run preview` | локальний перегляд зібраного сайту                                                                   |
+| `npm run format`  | Prettier форматує файли                                                                              |
+| `npm run lint`    | `lint:styles` (Stylelint для SCSS) і `lint:format` (`prettier --check`)                              |
+| `npm run images`  | `scripts/optimize-images.js`: з `images-src/` генерує AVIF і WebP (1x і 2x) та запасний JPEG (sharp) |
+| `npm run size`    | друкує таблицю розмірів CSS і зображень (після `npm run build`)                                      |
 
 ## Структура проєкту
 
@@ -70,7 +70,7 @@ src/
 
 ## Цільові браузери (Browserslist)
 
-Останні 2 версії Chrome, Firefox, Edge і Safari (з урахуванням iOS Safari). Фактичний список: `npx browserslist`. Які властивості префіксуватиме Autoprefixer: `npx autoprefixer --info`.
+Останні 2 версії Chrome, Firefox, Edge і Safari (з урахуванням iOS Safari). Станом на 9 грудня 2026: Chrome 157-158, Edge 157-158, Firefox 160-161, Safari 27.1-27.2, iOS Safari 27.1-27.2. Фактичний список: `npx browserslist`. Які властивості префіксуватиме Autoprefixer: `npx autoprefixer --info`.
 
 ## Розміри CSS і зображень
 
