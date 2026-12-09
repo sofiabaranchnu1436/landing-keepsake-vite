@@ -1,40 +1,30 @@
-$color-primary-darker: #2d2d2d;
-$color-primary-dark: #7c7575;
-$color-primary: #999;
-$color-primary-light: #e6e6e6;
-$color-primary-lighter: #fafafa;
-
-$text-color: #333;
-$font-main: 'Inter', system-ui, sans-serif;
-
-$grid-breakpoints: (
-        xs: 0,
-        sm: 544px,
-        md: 768px,
-        lg: 992px,
-        xl: 1200px,
-        xxl: 1600px
+$breakpoints: (
+  md: 768px,
+  lg: 1280px,
 );
-
-$grid-columns: 12;
-$grid-fluid: false;
-$grid-gutter-widths: (
-        down sm: 40px,
-        up md: 30px,
+$colors: (
+  'accent': #f95858,
+  'accent-hover': #e44646,
+  'teal': #2cd5c4,
+  'text-dark': #3a3a3c,
+  'text': #666a6e,
+  'muted': #9aa0a6,
+  'bg-light': #f0f3f4,
+  'border': #e1e5e8,
+  'footer': #2a2a2d,
+  'overlay': rgb(30 32 36 / 82%),
+  'white': #fff,
+  'logo': #b9bec3,
+  'dot': #cfd5d9,
+  'footer-muted': #8e9297,
+  'footer-subtle': #777b80,
+  'footer-link': #a9adb3,
+  'footer-field': #38383c,
+  'footer-field-border': #47474c,
+  'footer-divider': #3b3b40,
+  'social-rss': #f7a64a,
+  'social-f': #4d6db3,
+  'social-tw': #20b5e9,
+  'social-dr': #ee7cb0,
+  'social-p': #e84849,
 );
-
-$container-max-widths: (
-        sm: 540px,
-        md: 720px,
-        lg: 960px,
-        xl: 1140px
-);
-
-$border-radius: 5px;
-
-:root {
-  --font-main: #{$font-main};
-  --color-primary: #{$color-primary};
-  --color-secondary: #{$color-primary-light};
-  --text-color: #{$text-color};
-}

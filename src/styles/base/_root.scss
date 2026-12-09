@@ -1,0 +1,36 @@
+@use '../utils' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  /* Fonts */
+  --font-oswald: 'Oswald', sans-serif;
+  --font-open-sans: 'Open Sans', sans-serif;
+  --font-dancing-script: 'Dancing Script', cursive;
+
+  /* Layout (mobile values, overridden below) */
+  --header-height: 64px;
+  --section-padding: 56px;
+  --container-padding: 20px;
+  --container-max-width: 1100px;
+  --fs-ui: 12px;
+}
+
+@include mq(md) {
+  :root {
+    --header-height: 84px;
+    --section-padding: 72px;
+    --container-padding: 40px;
+    --fs-ui: 13px;
+  }
+}
+
+@include mq(lg) {
+  :root {
+    --header-height: 100px;
+    --section-padding: 90px;
+    --container-padding: 90px;
+  }
+}
